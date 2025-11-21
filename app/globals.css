@@ -1,0 +1,109 @@
+:root {
+  --bg: #0b0f17;
+  --card: #0f1724;
+  --fg: #e6edf3;
+  --muted: #a9b1bb;
+  --primary: #4f8cff;
+  --primary-hover: #3b7af6;
+  --ring: rgba(79, 140, 255, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: radial-gradient(1200px 600px at 20% -10%, #1b2845, transparent),
+    radial-gradient(1000px 500px at 80% 10%, #12233e, transparent), var(--bg);
+  color: var(--fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+    Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  justify-items: center;
+  padding: 24px;
+}
+
+.card {
+  width: min(680px, 92vw);
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 32px 28px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+  backdrop-filter: blur(8px);
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: clamp(32px, 6vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.greeting {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.greeting-text {
+  margin: 0;
+}
+
+.button {
+  appearance: none;
+  border: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--primary), var(--primary-hover));
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 20px var(--ring);
+  transition: transform 0.06s ease, box-shadow 0.2s ease;
+}
+
+.button:hover {
+  box-shadow: 0 6px 26px var(--ring);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.footer {
+  margin-top: 24px;
+  color: var(--muted);
+}
+
+.footer a {
+  color: var(--fg);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.25);
+}
+
